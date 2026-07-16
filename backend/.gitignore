@@ -1,0 +1,8 @@
+# compiled binaries
+/server
+/taskapp
+/bin/
+*.out
+
+# local env
+.env

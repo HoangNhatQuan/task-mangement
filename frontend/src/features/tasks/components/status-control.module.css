@@ -1,0 +1,10 @@
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.terminal {
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+}

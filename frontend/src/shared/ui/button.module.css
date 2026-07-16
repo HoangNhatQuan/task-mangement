@@ -1,0 +1,73 @@
+.button {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm);
+  font-weight: 550;
+  white-space: nowrap;
+  transition: background var(--transition), border-color var(--transition), color var(--transition),
+    opacity var(--transition);
+}
+
+.button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.md {
+  padding: 0 var(--space-4);
+  height: 38px;
+  font-size: var(--text-md);
+}
+
+.sm {
+  padding: 0 var(--space-3);
+  height: 30px;
+  font-size: var(--text-sm);
+}
+
+.primary {
+  background: var(--color-primary);
+  color: var(--color-on-primary);
+}
+.primary:not(:disabled):hover {
+  background: var(--color-primary-hover);
+}
+
+.secondary {
+  background: var(--color-surface);
+  border-color: var(--color-border-strong);
+  color: var(--color-text);
+}
+.secondary:not(:disabled):hover {
+  border-color: var(--color-text-subtle);
+  background: var(--color-bg);
+}
+
+.ghost {
+  background: transparent;
+  color: var(--color-text-muted);
+}
+.ghost:not(:disabled):hover {
+  background: var(--tone-neutral-bg);
+  color: var(--color-text);
+}
+
+.danger {
+  background: var(--color-danger);
+  color: var(--color-on-danger);
+}
+.danger:not(:disabled):hover {
+  background: var(--color-danger-hover);
+}
+
+.hiddenLabel {
+  visibility: hidden;
+}
+
+.button[aria-busy='true'] > .hiddenLabel {
+  position: static;
+}

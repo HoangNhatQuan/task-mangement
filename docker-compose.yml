@@ -1,0 +1,49 @@
+# Full stack: PostgreSQL + Go API + React (served by nginx).
+#   docker compose up --build
+# Then open http://localhost:5173
+#
+# The API applies its schema migration and seeds sample data on first boot,
+# so the database is ready without any manual step.
+
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: taskapp
+      POSTGRES_PASSWORD: taskapp
+      POSTGRES_DB: taskapp
+    # Host 5433 avoids clashing with a local Postgres already on 5432.
+    ports:
+      - "5433:5432"
+    volumes:
+      - db-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U taskapp -d taskapp"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  api:
+    build: ./backend
+    environment:
+      DATABASE_URL: postgres://taskapp:taskapp@db:5432/taskapp?sslmode=disable
+      PORT: "8080"
+      CORS_ORIGIN: "*"
+      API_DELAY_MS: "0"
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "8080:8080"
+    restart: unless-stopped
+
+  web:
+    build: ./frontend
+    depends_on:
+      - api
+    ports:
+      - "5173:80"
+    restart: unless-stopped
+
+volumes:
+  db-data:
